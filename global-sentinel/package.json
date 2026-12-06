@@ -1,0 +1,15 @@
+{
+  "name": "global-sentinel",
+  "version": "1.0.0",
+  "description": "Global intelligence dashboard: live air & naval traffic, alerts, conflict, cyber, markets, satellites and public cameras on a 3D globe.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "fetch": "node scripts/fetch-data.mjs",
+    "serve": "node scripts/serve.mjs",
+    "dev": "node scripts/fetch-data.mjs && node scripts/serve.mjs",
+    "build:static": "node scripts/build-static.mjs"
+  }
+}
