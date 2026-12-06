@@ -1,0 +1,31 @@
+{
+  "note": "Monitored conflict theatres. Compiled from open-source conflict trackers (ACLED, UCDP, Crisis Group, news reporting) in early December 2026. Situations change fast: edit this file to keep it current. Live, media-derived events come from the GDELT layer.",
+  "updated": "2026-12-06",
+  "levels": {"critical":"Active high-intensity war","high":"Sustained heavy fighting","elevated":"Persistent armed violence","watch":"Military tension / flashpoint"},
+  "theaters": [
+    {"name":"Russia – Ukraine war","level":"critical","lat":48.3,"lon":37.2,"radiusKm":420,"parties":"Russia vs Ukraine","summary":"Front lines across eastern and southern Ukraine; nightly long-range missile and drone strikes on cities and energy infrastructure."},
+    {"name":"Iran – Israel / United States war","level":"critical","lat":32.4,"lon":53.7,"radiusKm":650,"parties":"Iran vs Israel and United States","summary":"Interstate war since early 2026 with missile and air strikes; Iranian strikes on Gulf states hosting US forces."},
+    {"name":"Strait of Hormuz maritime crisis","level":"critical","lat":26.5,"lon":56.4,"radiusKm":180,"parties":"Iran (IRGC Navy) / commercial shipping","summary":"Naval mines and attacks reported against tankers; major risk to global oil flows."},
+    {"name":"Israel – Gaza","level":"high","lat":31.42,"lon":34.38,"radiusKm":45,"parties":"Israel vs Hamas and other armed groups","summary":"Continued military operations and a severe humanitarian situation in the Gaza Strip."},
+    {"name":"Israel – Hezbollah (Lebanon)","level":"high","lat":33.30,"lon":35.50,"radiusKm":100,"parties":"Israel vs Hezbollah","summary":"Renewed 2026 war in southern Lebanon with air strikes and ground operations."},
+    {"name":"Yemen & Red Sea","level":"high","lat":15.3,"lon":44.2,"radiusKm":420,"parties":"Houthis vs Yemeni government / Saudi-led forces; attacks on shipping","summary":"Front-line fighting, cross-border missile attacks into Saudi Arabia and threats to Red Sea shipping."},
+    {"name":"Sudan civil war","level":"high","lat":14.0,"lon":28.5,"radiusKm":650,"parties":"Sudanese Armed Forces vs Rapid Support Forces","summary":"Fighting concentrated in Darfur and Kordofan; one of the world's largest displacement crises."},
+    {"name":"Myanmar civil war","level":"high","lat":21.0,"lon":96.0,"radiusKm":480,"parties":"Military junta vs resistance and ethnic armed organisations","summary":"Nationwide conflict with air strikes on contested areas."},
+    {"name":"Central Sahel insurgency","level":"high","lat":14.3,"lon":-1.6,"radiusKm":750,"parties":"Mali, Burkina Faso, Niger forces & Russian Africa Corps vs JNIM / IS Sahel","summary":"Jihadist insurgency with blockades of towns and mass-casualty attacks."},
+    {"name":"Eastern DR Congo","level":"high","lat":-1.6,"lon":28.9,"radiusKm":280,"parties":"DRC forces & allies vs M23 / AFC","summary":"M23 controls major towns in North and South Kivu; repeated ceasefire efforts."},
+    {"name":"Somalia","level":"elevated","lat":3.0,"lon":45.3,"radiusKm":420,"parties":"Somali government & partners vs al-Shabaab","summary":"Insurgency with regular counter-terrorism air strikes."},
+    {"name":"Ethiopia (Amhara)","level":"elevated","lat":11.6,"lon":38.0,"radiusKm":320,"parties":"Ethiopian federal forces vs Fano militias","summary":"Insurgency across Amhara region."},
+    {"name":"Pakistan – Afghanistan border / TTP","level":"elevated","lat":33.6,"lon":70.6,"radiusKm":330,"parties":"Pakistan vs Pakistani Taliban (TTP); Pakistan–Taliban government clashes","summary":"High militant violence in Khyber Pakhtunkhwa and Balochistan; cross-border strikes."},
+    {"name":"Nigeria & Lake Chad Basin","level":"elevated","lat":12.0,"lon":11.0,"radiusKm":520,"parties":"Nigerian forces vs ISWAP / Boko Haram; armed bandits in the north-west","summary":"Insurgency in the north-east and widespread kidnappings in the north-west."},
+    {"name":"Syria","level":"elevated","lat":35.0,"lon":38.5,"radiusKm":330,"parties":"Transitional government, SDF, Israel, IS remnants","summary":"Post-Assad transition with localised clashes and foreign strikes."},
+    {"name":"Iraq","level":"elevated","lat":33.4,"lon":43.9,"radiusKm":300,"parties":"Pro-Iranian militias vs US / Israel","summary":"Militia attacks and retaliatory strikes linked to the Iran war."},
+    {"name":"Haiti","level":"elevated","lat":18.55,"lon":-72.33,"radiusKm":110,"parties":"Armed gang coalitions vs Haitian police & international mission","summary":"Gangs control most of Port-au-Prince."},
+    {"name":"Papua (Indonesia)","level":"elevated","lat":-3.8,"lon":137.5,"radiusKm":280,"parties":"Indonesian security forces vs West Papua separatists","summary":"Deadly unrest reported in Jayapura and Paniai in December 2026."},
+    {"name":"Taiwan Strait","level":"watch","lat":24.0,"lon":120.0,"radiusKm":230,"parties":"China vs Taiwan (US interest)","summary":"Daily PLA air and naval activity around Taiwan."},
+    {"name":"Korean Peninsula","level":"watch","lat":38.3,"lon":127.0,"radiusKm":230,"parties":"North Korea vs South Korea / US","summary":"Missile testing and military signalling."},
+    {"name":"South China Sea","level":"watch","lat":12.0,"lon":114.5,"radiusKm":600,"parties":"China vs Philippines, Vietnam and others","summary":"Coast-guard confrontations around disputed features."},
+    {"name":"Kashmir / India – Pakistan","level":"watch","lat":34.2,"lon":74.6,"radiusKm":230,"parties":"India vs Pakistan","summary":"Line of Control tension following the 2025 India–Pakistan clashes."},
+    {"name":"Venezuela – United States","level":"watch","lat":8.0,"lon":-66.0,"radiusKm":450,"parties":"Venezuela vs United States","summary":"US military pressure and strikes in the Caribbean during 2026."},
+    {"name":"Cabo Delgado (Mozambique)","level":"watch","lat":-12.3,"lon":40.2,"radiusKm":200,"parties":"Mozambique & Rwanda vs IS Mozambique","summary":"Persistent insurgent attacks in the north."}
+  ]
+}

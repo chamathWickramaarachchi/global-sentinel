@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>GLOBAL SENTINEL · Global Intelligence Dashboard</title>
+  <meta name="description" content="Live global intelligence dashboard: air and naval traffic, critical alerts, conflict, cyber incidents, markets, satellites and public cameras on a 3D globe." />
+  <meta name="theme-color" content="#03070f" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="vendor/maplibre-gl.css" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <div id="map" aria-label="World map"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header id="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" /><circle cx="20" cy="20" r="10" /><path d="M20 1v8M20 31v8M1 20h8M31 20h8" /><circle class="core" cx="20" cy="20" r="3" /></svg>
+      <div>
+        <div class="brand-name">GLOBAL<b>SENTINEL</b></div>
+        <div class="brand-sub">Global Intelligence Dashboard</div>
+      </div>
+    </div>
+
+    <div class="threat" id="threat" tabindex="0" title="Composite activity index">
+      <div class="threat-ring"><svg viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15.9" /><circle id="threat-arc" class="arc" cx="18" cy="18" r="15.9" /></svg><span id="threat-num">--</span></div>
+      <div>
+        <div class="label">GLOBAL ACTIVITY INDEX</div>
+        <div id="threat-level" class="threat-level">CALCULATING</div>
+      </div>
+      <div class="threat-pop" id="threat-pop"></div>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="clocks" id="clocks"></div>
+
+    <div class="status" id="status">
+      <span class="dot" id="status-dot"></span>
+      <div>
+        <div id="status-text">CONNECTING</div>
+        <div id="status-sub" class="muted">—</div>
+      </div>
+    </div>
+  </header>
+
+  <aside id="left" class="panel">
+    <div class="panel-head">
+      <span>LAYERS</span>
+      <button class="icon-btn" data-collapse="left" aria-label="Collapse layers panel">‹</button>
+    </div>
+    <div class="search-wrap">
+      <input id="search" type="search" placeholder="Search country, city, base, exchange…" autocomplete="off" />
+      <div id="search-results" class="search-results"></div>
+    </div>
+    <div class="panel-body" id="layer-list"></div>
+    <div class="map-controls">
+      <div class="ctl-row">
+        <span class="ctl-label">BASEMAP</span>
+        <div class="seg" id="basemap-seg">
+          <button data-basemap="dark" class="on">Dark</button>
+          <button data-basemap="sat">Satellite</button>
+          <button data-basemap="night">Night</button>
+        </div>
+      </div>
+      <div class="ctl-row">
+        <span class="ctl-label">VIEW</span>
+        <div class="seg" id="proj-seg">
+          <button data-proj="globe" class="on">Globe</button>
+          <button data-proj="mercator">Flat</button>
+        </div>
+      </div>
+      <div class="ctl-row toggles">
+        <label><input type="checkbox" id="opt-rotate" checked /> Auto-rotate</label>
+        <label><input type="checkbox" id="opt-night" checked /> Day / night</label>
+        <label><input type="checkbox" id="opt-motion" checked /> Motion estimate</label>
+      </div>
+    </div>
+  </aside>
+  <button id="left-open" class="panel-tab left" aria-label="Open layers panel">LAYERS ›</button>
+
+  <aside id="right" class="panel">
+    <div class="panel-head">
+      <span>INTEL FEED <em id="feed-count"></em></span>
+      <button class="icon-btn" data-collapse="right" aria-label="Collapse intel feed">›</button>
+    </div>
+    <div class="tabs" id="feed-tabs" role="tablist"></div>
+    <div class="feed" id="feed" role="list"></div>
+  </aside>
+  <button id="right-open" class="panel-tab right" aria-label="Open intel feed">‹ FEED</button>
+
+  <section id="inspector" class="hidden" aria-live="polite"></section>
+
+  <footer id="ticker">
+    <div class="ticker-label"><span class="dot"></span>MARKETS</div>
+    <div class="ticker-track"><div id="ticker-inner"></div></div>
+  </footer>
+
+  <div id="hover-tip" class="hover-tip"></div>
+  <div id="toast" class="toast"></div>
+
+  <div id="boot">
+    <div class="boot-inner">
+      <svg class="logo big" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" /><circle cx="20" cy="20" r="10" /><path d="M20 1v8M20 31v8M1 20h8M31 20h8" /><circle class="core" cx="20" cy="20" r="3" /></svg>
+      <div class="boot-title">GLOBAL<b>SENTINEL</b></div>
+      <div class="boot-log" id="boot-log">Initialising globe…</div>
+    </div>
+  </div>
+
+  <script src="vendor/maplibre-gl.js"></script>
+  <script src="vendor/satellite.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

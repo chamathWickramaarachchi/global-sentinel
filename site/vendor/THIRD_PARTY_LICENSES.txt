@@ -1,0 +1,5 @@
+Bundled third-party libraries (unmodified builds):
+
+maplibre-gl.js / maplibre-gl.css  v5.24.1  BSD-3-Clause  https://github.com/maplibre/maplibre-gl-js
+satellite.min.js                  v5.0.0   MIT           https://github.com/shashwatak/satellite-js
+hls.min.js                        v1.7.4   Apache-2.0    https://github.com/video-dev/hls.js
