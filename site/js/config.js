@@ -159,7 +159,10 @@ export const CLOCKS = [
   { label: 'TYO', tz: 'Asia/Tokyo' },
 ];
 
-const CARTO = (style) => ['a', 'b', 'c', 'd'].map((s) => `https://${s}.basemaps.cartocdn.com/${style}/{z}/{x}/{y}.png`);
+// Basemaps: all free and keyless. (CARTO's dark tiles now return an "API key required"
+// placeholder, so the dark theme uses Esri's Dark Gray Canvas.)
+const ESRI = (service) => `https://server.arcgisonline.com/ArcGIS/rest/services/${service}/MapServer/tile/{z}/{y}/{x}`;
+const ESRI_ATTR = 'Basemap © <a href="https://www.esri.com/">Esri</a>, HERE, Garmin, © OpenStreetMap contributors and the GIS user community';
 
 export function buildStyle(projection = 'globe') {
   return {
@@ -167,17 +170,17 @@ export function buildStyle(projection = 'globe') {
     projection: { type: projection },
     glyphs: 'https://fonts.openmaptiles.org/{fontstack}/{range}.pbf',
     sources: {
-      dark: { type: 'raster', tiles: CARTO('dark_nolabels'), tileSize: 256, maxzoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · © <a href="https://carto.com/attributions">CARTO</a>' },
-      labels: { type: 'raster', tiles: CARTO('dark_only_labels'), tileSize: 256, maxzoom: 19 },
-      sat: { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 19, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics' },
+      dark: { type: 'raster', tiles: [ESRI('Canvas/World_Dark_Gray_Base')], tileSize: 256, maxzoom: 16, attribution: ESRI_ATTR },
+      labels: { type: 'raster', tiles: [ESRI('Canvas/World_Dark_Gray_Reference')], tileSize: 256, maxzoom: 16 },
+      sat: { type: 'raster', tiles: [ESRI('World_Imagery')], tileSize: 256, maxzoom: 19, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics' },
       night: { type: 'raster', tiles: ['https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_Black_Marble/default/2016-01-01/GoogleMapsCompatible_Level8/{z}/{y}/{x}.png'], tileSize: 256, maxzoom: 8, attribution: 'NASA Black Marble / GIBS' },
     },
     layers: [
       { id: 'bg', type: 'background', paint: { 'background-color': '#04101f' } },
-      { id: 'base-dark', type: 'raster', source: 'dark', paint: { 'raster-opacity': 0.92, 'raster-contrast': 0.12, 'raster-brightness-max': 0.95 } },
+      { id: 'base-dark', type: 'raster', source: 'dark', paint: { 'raster-opacity': 0.88, 'raster-contrast': 0.15, 'raster-saturation': -0.2 } },
       { id: 'base-sat', type: 'raster', source: 'sat', layout: { visibility: 'none' }, paint: { 'raster-saturation': -0.25, 'raster-brightness-max': 0.8 } },
       { id: 'base-night', type: 'raster', source: 'night', layout: { visibility: 'none' }, paint: { 'raster-brightness-max': 1 } },
-      { id: 'base-labels', type: 'raster', source: 'labels', paint: { 'raster-opacity': 0.75 } },
+      { id: 'base-labels', type: 'raster', source: 'labels', paint: { 'raster-opacity': 0.8 } },
     ],
     sky: {
       'sky-color': '#071c38',
