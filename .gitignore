@@ -1,0 +1,9 @@
+# local secrets
+.env
+# run cache (GitHub Actions keeps it with actions/cache)
+.cache/
+# generated live data — published by the workflow, not committed
+site/data/*.json
+!site/data/static/
+node_modules/
+.DS_Store
