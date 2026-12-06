@@ -1,0 +1,72 @@
+name: Update live data & deploy
+
+on:
+  schedule:
+    # Every 5 minutes: the shortest interval GitHub Actions allows.
+    # Runs at :02, :07, :12 … to stay clear of the busy top of the hour.
+    - cron: '2-59/5 * * * *'
+  workflow_dispatch:          # "Run workflow" button
+  repository_dispatch:        # optional external trigger (see README → "Exact 5-minute timing")
+    types: [refresh-data]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Restore run cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache
+          key: intel-cache-${{ github.run_id }}
+          restore-keys: intel-cache-
+
+      - name: Fetch live data
+        run: node scripts/fetch-data.mjs
+        env:
+          AISSTREAM_API_KEY: ${{ secrets.AISSTREAM_API_KEY }}
+          WINDY_API_KEY: ${{ secrets.WINDY_API_KEY }}
+          OPENSKY_CLIENT_ID: ${{ secrets.OPENSKY_CLIENT_ID }}
+          OPENSKY_CLIENT_SECRET: ${{ secrets.OPENSKY_CLIENT_SECRET }}
+          UPDATE_INTERVAL_MIN: 5
+          AIS_COLLECT_SECONDS: 45
+
+      - name: Save run cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .cache
+          key: intel-cache-${{ github.run_id }}
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
