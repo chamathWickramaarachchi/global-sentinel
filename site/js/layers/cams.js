@@ -25,7 +25,7 @@ export function init() {
     },
   });
   registerInteractive('cams', {
-    tip: (f) => `<b>${esc(f.properties.name)}</b><small>${CAM_SOURCES[f.properties.src]?.label || f.properties.src}${f.properties.live ? ' · LIVE VIDEO' : ''}</small>`,
+    tip: (f) => `<b>${esc(f.properties.name)}</b><small>${esc(CAM_SOURCES[f.properties.src]?.label || f.properties.src)}${f.properties.live ? ' · LIVE VIDEO' : ''}</small>`,
     click: (f) => openCam(cams[f.properties.i]),
   });
   onInspectorClose(stopMedia);

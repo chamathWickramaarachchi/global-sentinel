@@ -53,15 +53,21 @@ function headline(a, tag, color, cats) {
     title: a.title,
     meta: `${a.domain}${a.country ? ' · ' + a.country : ''}`,
     time: a.time,
-    open: () => openInspector({
+    open: () => { openInspector({
       kind: 'NEWS · ' + tag,
       accent: color,
       title: a.title,
       html: `<dl class="kv"><dt>Source</dt><dd>${esc(a.domain)}</dd>${a.country ? `<dt>Source country</dt><dd>${esc(a.country)}</dd>` : ''}<dt>Seen</dt><dd>${timeAgo(a.time)}</dd></dl>
-        ${safeUrl(a.image) ? `<div class="media" style="aspect-ratio:auto"><img src="${esc(safeUrl(a.image))}" alt="" referrerpolicy="no-referrer" onerror="this.parentElement.remove()"/></div>` : ''}
+        ${safeUrl(a.image) ? `<div class="media" style="aspect-ratio:auto"><img class="hide-if-broken" src="${esc(safeUrl(a.image))}" alt="" referrerpolicy="no-referrer"/></div>` : ''}
         <div class="insp-links"><a class="btn" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">Read article ↗</a></div>
         <p class="muted" style="font-size:11px">Headline discovered via the GDELT Project's worldwide news monitoring.</p>`,
-    }),
+    });
+    // hide the preview image if it fails (no inline handlers, so the strict CSP holds)
+    document.querySelectorAll('#inspector img.hide-if-broken').forEach((img) => {
+      const drop = () => img.parentElement?.remove();
+      if (img.complete && !img.naturalWidth) drop();
+      else img.addEventListener('error', drop, { once: true });
+    }); },
   };
 }
 

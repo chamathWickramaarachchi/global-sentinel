@@ -93,7 +93,7 @@ export function init() {
 
   registerInteractive('aircraft', { tip: tipAircraft, click: (f) => inspectAircraft(civ[f.properties.i], 'civ') });
   registerInteractive('military', { tip: tipAircraft, click: (f) => inspectAircraft(mil[f.properties.i], 'mil') });
-  registerInteractive('emergency', { tip: (f) => `<b>⚠ SQUAWK ${f.properties.squawk}</b><small>${esc(f.properties.cs || f.properties.hex)} · ${esc(emg[f.properties.i]?.meaning)}</small>`, click: (f) => inspectAircraft(emg[f.properties.i], 'emg') });
+  registerInteractive('emergency', { tip: (f) => `<b>⚠ SQUAWK ${esc(f.properties.squawk)}</b><small>${esc(f.properties.cs || f.properties.hex)} · ${esc(emg[f.properties.i]?.meaning)}</small>`, click: (f) => inspectAircraft(emg[f.properties.i], 'emg') });
   registerInteractive('ships', { tip: tipShip, click: (f) => inspectShip(ships[f.properties.i]) });
 
   bus.on('data:aircraft', ingestAircraft);
@@ -211,6 +211,8 @@ export function inspectAircraft(a, kind) {
 
 function inspectShip(s) {
   if (!s) return;
+  const n = (v) => (Number.isFinite(Number(v)) ? Number(v) : null); // feed values shown as numbers only
+  s = { ...s, mmsi: n(s.mmsi), imo: n(s.imo), type: n(s.type), len: n(s.len), cog: n(s.cog), sog: n(s.sog), status: n(s.status) };
   const fl = mmsiFlag(s.mmsi);
   const ci = store.static['country-index']?.[fl];
   const [label, color] = SHIP_TYPES[shipTypeIndex(s.type)];

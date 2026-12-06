@@ -6,6 +6,9 @@
   <title>GLOBAL SENTINEL · Global Intelligence Dashboard</title>
   <meta name="description" content="Live global intelligence dashboard: air and naval traffic, critical alerts, conflict, cyber incidents, markets, satellites and public cameras on a 3D globe." />
   <meta name="theme-color" content="#03070f" />
+  <!-- Security: only this site's own scripts may run; no plugins, no forms, no foreign frames except Windy's webcam player. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https: blob:; worker-src 'self' blob:; child-src 'self' blob:; frame-src https://webcams.windy.com https://*.windy.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

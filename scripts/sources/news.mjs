@@ -28,7 +28,14 @@ export async function run({ log }) {
     first = false;
     try {
       const url = `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(q)}&mode=ArtList&format=json&maxrecords=60&timespan=12h&sort=DateDesc`;
-      const txt = await getText(url, { timeout: 45000, retries: 1 });
+      let txt;
+      try {
+        txt = await getText(url, { timeout: 45000, retries: 0 });
+      } catch (e) {
+        if (!/HTTP 429/.test(e.message)) throw e;
+        await sleep(15000); // GDELT rate limit: wait, then one more try
+        txt = await getText(url, { timeout: 45000, retries: 0 });
+      }
       const seen = new Set();
       out[cat] = normGdeltDoc(safeParse(txt), cat).filter((a) => {
         const k = a.title.toLowerCase().slice(0, 60);
